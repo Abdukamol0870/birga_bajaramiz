@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birga Bajaramiz | Uniteam Pro Platformasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          head: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          sans: ['"Onest"', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50: '#f0fdfa',
+            100: '#ccfbf1',
+            500: '#0d7c85',
+            600: '#085b62',
+            700: '#06474d',
+          },
+          lapis: {
+            800: '#121e36',
+            900: '#0b1324',
+            950: '#050a14',
+          },
+          saffron: '#f3a812'
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+<!-- Header Navbar -->
+<header class="sticky top-0 z-40 bg-lapis-900/95 text-white border-b border-slate-800/80 shadow-lg glass-header no-print">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 gap-4">
+      
+      <!-- Logo -->
+      <a href="#students" onclick="go('students')" class="flex items-center gap-3 shrink-0 group">
+        <img src="assets/images/logo.png" alt="Birga Bajaramiz logotipi" class="w-10 h-10 rounded-xl group-hover:scale-105 transition-transform">
+        <div>
+          <span class="font-head font-extrabold text-lg tracking-tight block leading-tight text-white group-hover:text-saffron transition-colors">Birga Bajaramiz</span>
+          <span class="text-[10px] uppercase font-bold tracking-wider text-teal-400 block -mt-0.5">Uniteam Pro</span>
+        </div>
+      </a>
+
+      <!-- Navigation Tabs -->
+      <nav id="nav-tabs" class="hidden md:flex items-center gap-1 bg-lapis-950/60 p-1.5 rounded-xl border border-slate-800/80"></nav>
+
+      <!-- Head Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle Button -->
+        <button type="button" onclick="toggleDarkMode()" title="Mavzuni almashtirish" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 transition-all text-sm flex items-center gap-1.5 shadow-sm">
+          <span id="theme-icon" class="text-base">🌙</span>
+        </button>
+
+        <!-- Current User Selector -->
+        <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/60 rounded-xl px-3 py-1.5">
+          <span class="text-xs font-medium text-slate-400 hidden sm:inline">Men:</span>
+          <select id="me-sel" onchange="changeActiveUser(this.value)" class="bg-transparent text-xs sm:text-sm font-semibold text-saffron focus:outline-none cursor-pointer max-w-[140px] sm:max-w-[180px] truncate"></select>
+        </div>
+
+        <!-- Menu Dropdown -->
+        <div class="relative">
+          <button type="button" onclick="toggleMenu()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+          </button>
+          <div id="extra-menu" class="hidden absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-2 z-50 text-slate-700 dark:text-slate-200 text-sm">
+            <button onclick="exportData()" class="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">💾 Eksport qilish (JSON)</button>
+            <button onclick="document.getElementById('import-file').click()" class="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">📥 Import qilish (JSON)</button>
+            <hr class="my-1 border-slate-200 dark:border-slate-800">
+            <button onclick="resetData()" class="w-full text-left px-4 py-2 hover:bg-red-50 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center gap-2">🔄 Namuna ma'lumotlarga tiklash</button>
+            <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(this)">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Tabs -->
+  <div class="md:hidden border-t border-slate-800 bg-lapis-950/95 px-2 py-1.5 flex justify-around" id="mobile-tabs"></div>
+</header>
+
+<!-- Main Container -->
+<main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6" id="app"></main>
+
+<!-- Modal Dialog -->
+<div id="modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in no-print">
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-lg w-full p-6 overflow-hidden relative max-h-[90vh] flex flex-col">
+    <div id="modal-body" class="overflow-y-auto pr-1"></div>
+  </div>
+</div>
+
+<!-- Print Container (For CV/Resume) -->
+<div id="printable-area" class="hidden"></div>
+
+<!-- Toast Popup -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white dark:bg-teal-500 dark:text-slate-950 px-5 py-3 rounded-xl shadow-2xl font-medium text-sm transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 flex items-center gap-2 border border-slate-700/50"></div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>

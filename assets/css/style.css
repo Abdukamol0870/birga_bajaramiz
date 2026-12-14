@@ -1,0 +1,16 @@
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.7); }
+  .glass-header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  
+  @media print {
+    body * { visibility: hidden; }
+    #printable-area, #printable-area * { visibility: visible; }
+    #printable-area { position: absolute; left: 0; top: 0; width: 100%; }
+    .no-print { display: none !important; }
+  }
+
+@media print {
+  #printable-area { display: block !important; }
+}
