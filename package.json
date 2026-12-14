@@ -1,0 +1,13 @@
+{
+  "name": "birga-bajaramiz",
+  "version": "1.0.0",
+  "description": "Talabalar loyiha uchun jamoa topadigan platforma",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

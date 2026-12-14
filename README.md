@@ -14,6 +14,16 @@ Talabalar loyiha uchun jamoa topadigan va ishni birga boshqaradigan platforma.
 ## Ishga tushirish
 `index.html` faylini brauzerda oching. Internet kerak (Tailwind CSS va Google Fonts tarmoqdan yuklanadi).
 
+Yoki server orqali (Node.js 18+ kerak):
+
+    npm start
+
+So'ng brauzerda http://localhost:3000 ni oching.
+
+## Serverga joylash (Render)
+- **Static Site** sifatida: Build Command bo'sh, Publish Directory `.`
+- **Web Service** sifatida: Build Command `yarn`, Start Command `yarn start`
+
 ## Tuzilma
     index.html
     assets/css/style.css
